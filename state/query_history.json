@@ -1,0 +1,126 @@
+[
+  {
+    "question": "Покажи средний чек по категориям за месяц в Геленджике",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.category AS category, ROUND(AVG(base.revenue_rub), 2) AS value FROM base WHERE date(base.event_date) >= date('now','-30 day') AND base.status = 'completed' GROUP BY category ORDER BY value DESC LIMIT 20",
+    "rows_count": 4,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:44:55"
+  },
+  {
+    "question": "Покажи средний чек по категориям за месяц",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.category AS category, ROUND(AVG(base.revenue_rub), 2) AS value FROM base WHERE date(base.event_date) >= date('now','-30 day') AND base.status = 'completed' GROUP BY category ORDER BY value DESC LIMIT 20",
+    "rows_count": 4,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:44:50"
+  },
+  {
+    "question": "Покажи выручку по городам за последнюю неделю",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.city AS city, ROUND(SUM(base.revenue_rub), 2) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') GROUP BY city ORDER BY value DESC LIMIT 20",
+    "rows_count": 20,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:44:48"
+  },
+  {
+    "question": "Какие города есть в базе",
+    "mode": "info",
+    "summary": "Доступные города",
+    "created_at": "2026-04-24 09:44:41"
+  },
+  {
+    "question": "Какие города есть в базе",
+    "mode": "info",
+    "summary": "Доступные города",
+    "created_at": "2026-04-24 09:44:40"
+  },
+  {
+    "question": "Покажи структуру заказов по каналам за последнюю неделю в Москве",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.channel AS channel, COUNT(*) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') GROUP BY channel ORDER BY value DESC LIMIT 20",
+    "rows_count": 4,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:44:18"
+  },
+  {
+    "question": "Покажи структуру заказов по каналам за последнюю неделю в Москве",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.channel AS channel, COUNT(*) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') GROUP BY channel ORDER BY value DESC LIMIT 20",
+    "rows_count": 4,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:43:53"
+  },
+  {
+    "question": "Покажи структуру заказов по каналам за последнюю неделю в Питере",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.channel AS channel, COUNT(*) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') GROUP BY channel ORDER BY value DESC LIMIT 20",
+    "rows_count": 4,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:43:41"
+  },
+  {
+    "question": "Покажи структуру заказов по каналам за последнюю неделю",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.channel AS channel, COUNT(*) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') GROUP BY channel ORDER BY value DESC LIMIT 20",
+    "rows_count": 4,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:43:32"
+  },
+  {
+    "question": "Сравни количество заказов за эту неделю и прошлую",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT period, COUNT(*) AS value FROM ( SELECT CASE WHEN date(base.event_date) >= date('now','-7 day') THEN 'Текущая неделя' WHEN date(base.event_date) >= date('now','-14 day') AND date(base.event_date) < date('now','-7 day') THEN 'Прошлая неделя' END AS period, base.* FROM base WHERE date(base.event_date) >= date('now','-14 day') ) base WHERE period IS NOT NULL GROUP BY period ORDER BY CASE period WHEN 'Текущая неделя' THEN 1 WHEN 'Текущий месяц' THEN 1 ELSE 2 END LIMIT 200",
+    "rows_count": 2,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:43:25"
+  },
+  {
+    "question": "Сравни количество заказов за эту неделю и прошлую",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT period, COUNT(*) AS value FROM ( SELECT CASE WHEN date(base.event_date) >= date('now','-7 day') THEN 'Текущая неделя' WHEN date(base.event_date) >= date('now','-14 day') AND date(base.event_date) < date('now','-7 day') THEN 'Прошлая неделя' END AS period, base.* FROM base WHERE date(base.event_date) >= date('now','-14 day') ) base WHERE period IS NOT NULL GROUP BY period ORDER BY CASE period WHEN 'Текущая неделя' THEN 1 WHEN 'Текущий месяц' THEN 1 ELSE 2 END LIMIT 200",
+    "rows_count": 2,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:43:20"
+  },
+  {
+    "question": "Покажи выручку по Питере за последнюю неделю",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT ROUND(SUM(base.revenue_rub), 2) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') AND base.city = 'Санкт-Петербург' AND base.region = 'Санкт-Петербург'",
+    "rows_count": 1,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:43:16"
+  },
+  {
+    "question": "Покажи выручку по Мвскве за последнюю неделю",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT ROUND(SUM(base.revenue_rub), 2) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') AND base.city = 'Москва' AND base.region = 'Москва'",
+    "rows_count": 1,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:42:48"
+  },
+  {
+    "question": "Покажи выручку по Москве за последнюю неделю",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT ROUND(SUM(base.revenue_rub), 2) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') AND base.city = 'Москва' AND base.region = 'Москва'",
+    "rows_count": 1,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:42:31"
+  },
+  {
+    "question": "Покажи выручку по городам за последнюю неделю",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.city AS city, ROUND(SUM(base.revenue_rub), 2) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') GROUP BY city ORDER BY value DESC LIMIT 20",
+    "rows_count": 20,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:42:10"
+  },
+  {
+    "question": "Покажи выручку по городам за последнюю неделю",
+    "mode": "query",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.city AS city, ROUND(SUM(base.revenue_rub), 2) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') GROUP BY city ORDER BY value DESC LIMIT 20",
+    "rows_count": 20,
+    "confidence": "Высокая",
+    "created_at": "2026-04-24 09:42:09"
+  }
+]

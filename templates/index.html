@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drivee Insight Studio V7 v4.2</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div>
+        <div class="eyebrow">Drivee MVP V7</div>
+        <h1>Insight Studio V7</h1>
+        <p class="side-copy">Одна рабочая версия под защиту: сильнее страхует MVP, не врёт на слабых запросах и подсвечивает demo-safe сценарии.</p>
+      </div>
+      <div class="side-section">
+        <div class="side-title">Готовые запросы</div>
+        <button class="template-btn" data-fill="Покажи выручку по городам за последнюю неделю">Выручка по городам</button>
+        <button class="template-btn" data-fill="Покажи средний чек по категориям за месяц">Средний чек</button>
+        <button class="template-btn" data-fill="Топ-5 городов по отменам за последнюю неделю">Топ отмен</button>
+        <button class="template-btn" data-fill="Покажи структуру заказов по каналам за последнюю неделю">Последние заказы в Питере</button>
+        <button class="template-btn" data-fill="Сравни количество заказов за эту неделю и прошлую">Последние заказы в Белорецке</button>
+        <button class="template-btn" data-fill="Какие города есть в базе">Справочник городов</button>
+      </div>
+      <div class="side-section">
+        <div class="side-title">Что усилили в V7</div>
+        <ul class="score-list">
+          <li>demo-safe сценарии и более строгая интерпретация</li>
+          <li>умные уточнения вместо выдуманных ответов</li>
+          <li>барьеры для слабых и неоднозначных запросов</li>
+          <li>прозрачный support level: approved / flex / guarded</li>
+          <li>Excel + CSV экспорт</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero glass">
+        <div class="hero-top">
+          <span class="badge badge-accent">V7 Conversational</span>
+          <span id="statusChip" class="badge">Готова к запросу</span>
+        </div>
+        <h2>Спрашивай как коллегу. V7 сильнее страхует MVP: для рабочих сценариев даёт уверенный ответ, а для слабых и неоднозначных формулировок сначала просит уточнение.</h2>
+        <div class="hero-stats">
+          <div class="stat"><span>Фокус V7</span><strong>точный MVP + меньше риска на демо</strong></div>
+          <div class="stat"><span>Support level</span><strong>approved / flex / guarded</strong></div>
+          <div class="stat"><span>Экспорт</span><strong>Excel + CSV</strong></div>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="left-col">
+          <div class="card glass query-card">
+            <div class="card-header">
+              <div>
+                <div class="card-kicker">Natural Language Query</div>
+                <h3>Главный рабочий экран</h3>
+              </div>
+              <div class="header-badges"><div id="supportBadge" class="support-badge">Demo-safe: ожидание</div><div id="confidenceBadge" class="confidence medium">Средняя уверенность</div></div>
+            </div>
+            <textarea id="question" placeholder="Например: Покажи последние 5 заказов в Питире или покажи выручку по городам за месяц, где больше всего отмен, какие метрики доступны"></textarea>
+            <div class="toolbar">
+              <button id="askBtn" class="primary">Запустить анализ</button>
+              <button id="clearBtn" class="ghost">Очистить</button>
+              <button id="saveBtn" class="ghost" disabled>Сохранить отчёт</button>
+              <button id="xlsxBtn" class="ghost" disabled>Excel</button>
+              <button id="csvBtn" class="ghost" disabled>CSV</button>
+            </div>
+            <div class="toolbar-note">Подсказка: можно писать «в Питере», «в СПб», «в маскве», «в Белорецке», «в нижнем новгароде» — V7 постарается исправить опечатки, понять разговорную формулировку и честно попросит уточнение, если не уверена.</div>
+            <div id="clarifyBox" class="clarify-box hidden"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card glass">
+              <div class="card-header small-gap">
+                <div>
+                  <div class="card-kicker">Explain Layer</div>
+                  <h3>Как V7 поняла запрос</h3>
+                </div>
+              </div>
+              <div id="explainGrid" class="explain-grid"></div>
+              <ul id="traceList" class="trace-list"></ul>
+            </div>
+            <div class="card glass">
+              <div class="card-header small-gap">
+                <div>
+                  <div class="card-kicker">Generated SQL</div>
+                  <h3>Проверяемый запрос</h3>
+                </div>
+              </div>
+              <pre id="sqlBox">Ожидаю запрос…</pre>
+            </div>
+          </div>
+
+          <div class="card glass result-card">
+            <div class="card-header small-gap">
+              <div>
+                <div class="card-kicker">Result</div>
+                <h3>Результат и визуализация</h3>
+              </div>
+              <div id="rowsInfo" class="badge">Нет данных</div>
+            </div>
+            <div id="infoPanel" class="info-panel hidden"></div>
+            <div id="insightPanel" class="insight-panel hidden"></div>
+            <div id="kpiStrip" class="kpi-strip hidden"></div>
+            <div id="kpiBox" class="kpi-box hidden"></div>
+            <div id="chartSurface" class="chart-surface"></div>
+            <div class="table-wrap">
+              <table id="resultTable"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-col">
+          
+          
+          <div class="card glass">
+            <div class="card-header small-gap">
+              <div>
+                <div class="card-kicker">Defense Checklist</div>
+                <h3>Чеклист демо</h3>
+              </div>
+            </div>
+            <div id="demoChecklist" class="criteria-list"></div>
+          </div>
+<div class="card glass">
+            <div class="card-header small-gap">
+              <div>
+                <div class="card-kicker">Defense Criteria</div>
+                <h3>Критерии защиты</h3>
+              </div>
+            </div>
+            <div id="criteriaList" class="criteria-list"></div>
+          </div>
+<div class="card glass">
+            <div class="card-header small-gap">
+              <div>
+                <div class="card-kicker">Saved Reports</div>
+                <h3>Сохранённые отчёты</h3>
+              </div>
+            </div>
+            <div id="reportsList" class="stack-list"></div>
+          </div>
+          <div class="card glass">
+            <div class="card-header small-gap">
+              <div>
+                <div class="card-kicker">History</div>
+                <h3>История запросов</h3>
+              </div>
+            </div>
+            <div id="historyList" class="stack-list"></div>
+          </div>
+          <div class="card glass">
+            <div class="card-header small-gap">
+              <div>
+                <div class="card-kicker">V7 Demo Guide</div>
+                <h3>Что показывать эксперту</h3>
+              </div>
+            </div>
+            <div class="guide-copy">Лучшие сценарии для защиты: выручка по городам за неделю, топ-отмен за неделю, сравнение недель, средний чек по категориям, последние заказы в городе, структура заказов по каналам.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

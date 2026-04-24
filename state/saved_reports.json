@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Покажи структуру заказов по каналам за последнюю неделю в Москве",
+    "question": "Покажи структуру заказов по каналам за последнюю неделю в Москве",
+    "sql": "WITH base AS ( SELECT o.order_id, o.user_id, o.city, o.region, o.created_at AS event_date, o.product_id, o.product_name, o.category, o.channel, o.distance_km, o.revenue_rub, o.status, o.cancel_reason, u.segment FROM orders o LEFT JOIN users u ON u.user_id = o.user_id ) SELECT base.channel AS channel, COUNT(*) AS value FROM base WHERE date(base.event_date) >= date('now','-7 day') GROUP BY channel ORDER BY value DESC LIMIT 20",
+    "plan": {
+      "approved_rule": "channel_structure_week",
+      "compare": false,
+      "confidence": 0.97,
+      "confidence_label": "Высокая",
+      "demo_safe": true,
+      "detail": false,
+      "explanation": [
+        "Исправлены опечатки: «покажи структуру заказов по каналам за последнюю неделю в москве» → «покажи структура заказов по каналам за последнюю неделю в москве».",
+        "Сработал approved demo-сценарий.",
+        "План построен по заранее проверенному шаблону."
+      ],
+      "filters": {},
+      "group_by": "channel",
+      "limit": 20,
+      "metric": "orders_count",
+      "mode": "query",
+      "original": "Покажи структуру заказов по каналам за последнюю неделю в Москве",
+      "period": "last_7_days",
+      "sort": "desc",
+      "support_level": "approved",
+      "table": "orders"
+    },
+    "chart": {
+      "labels": [
+        "app",
+        "web",
+        "partner",
+        "max"
+      ],
+      "reason": "Тип визуализации выбран по группировке и числу категорий",
+      "type": "donut",
+      "values": [
+        1457,
+        466,
+        246,
+        244
+      ]
+    },
+    "schedule": "Каждый понедельник 09:00",
+    "created_at": "2026-04-24 09:44:11"
+  }
+]
